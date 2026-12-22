@@ -64,10 +64,15 @@ Las noticias de demostración hablan del propio portal, están marcadas y Google
 
 ## 4. Vercel
 
-1. **Add New > Project** e importa el repositorio `NSC`. Es un proyecto aparte: no modifiques el del dashboard.
-2. Deja **Root Directory** vacío: el portal está en la raíz del repositorio. El resto queda por defecto.
-3. Agrega las variables del punto 2 y despliega. La base de datos debe estar migrada **antes**, porque la portada se genera al compilar.
-4. En **Settings > Git**, elige `main` como rama de producción.
+La publicación la hace GitHub Actions (`.github/workflows/publicar.yml`): cada cambio en `main` pasa por la revisión de tipos y las pruebas unitarias y, si no fallan, se despliega en producción. El proyecto de Vercel no necesita estar conectado al repositorio en **Settings > Git**; si lo conectas, elimina el trabajo `publicar` del flujo para no desplegar dos veces.
+
+1. En el proyecto de Vercel, deja **Root Directory** vacío: el portal está en la raíz del repositorio.
+2. Agrega las variables del punto 2. La base de datos debe estar migrada **antes**, porque la portada se genera al compilar.
+3. En Vercel, **Account Settings > Tokens**, crea un token limitado a este proyecto o, si no se ofrece, al equipo, con fecha de vencimiento.
+4. En GitHub, **Settings > Secrets and variables > Actions**, guárdalo como secreto con el nombre `VERCEL_TOKEN`.
+5. En **Actions > Publicar en Vercel**, usa **Run workflow** para el primer despliegue.
+
+Cuando el token venza, el despliegue fallará y el sitio seguirá con la última versión publicada: crea otro y reemplaza el secreto. Si cambias de proyecto o de dominio, actualiza `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` y `SITIO` en el flujo.
 
 ## 5. Tareas programadas
 
