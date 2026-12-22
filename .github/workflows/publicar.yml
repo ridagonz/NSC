@@ -43,7 +43,7 @@ jobs:
       # Identificadores del proyecto en Vercel. No son secretos: sin el token no dan acceso.
       VERCEL_ORG_ID: team_llXA4ja9oU3WssliaIiEpYIX
       VERCEL_PROJECT_ID: prj_XsYIVEo5gWMmcpJ3Fbs3LDdEzVfo
-      SITIO: https://noticias-sin-cuentos.vercel.app
+      SITIO: https://noticiassincuentos.com
     steps:
       - name: Comprobar que existe el token
         env:
