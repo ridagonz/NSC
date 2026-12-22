@@ -1,6 +1,6 @@
 # Portal Noticias Sin Cuentos
 
-Portal de noticias con panel propio. Next.js 16, TypeScript, Tailwind 4, Supabase y Vercel. Es un proyecto independiente del dashboard de redes que vive en la raíz del repositorio.
+Portal de noticias con panel propio. Next.js 16, TypeScript, Tailwind 4, Supabase y Vercel. Es un proyecto independiente del dashboard de redes, que tiene su propio repositorio.
 
 | Documento | Para qué |
 |---|---|

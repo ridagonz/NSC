@@ -5,7 +5,7 @@ Tiempo de configuración repartido en cuatro servicios: Supabase, Vercel, tu pro
 ## 1. Base de datos en Supabase
 
 1. Crea una **organización nueva** en plan Pro solo para el portal y, dentro, un proyecto nuevo (no uses el del dashboard). El plan se cobra por organización: así los proyectos gratuitos que ya tengas siguen gratis. Región sugerida: `us-east-1`. Guarda la contraseña de la base de datos.
-2. Desde la carpeta `portal`, instala dependencias y aplica las migraciones:
+2. Desde la raíz del repositorio, instala dependencias y aplica las migraciones:
 
 ```bash
 npm ci
@@ -64,10 +64,10 @@ Las noticias de demostración hablan del propio portal, están marcadas y Google
 
 ## 4. Vercel
 
-1. **Add New > Project** e importa el repositorio `redesmediosnsc`. Será un segundo proyecto: no modifiques el del dashboard.
-2. En **Root Directory** elige `portal`. El resto queda por defecto.
+1. **Add New > Project** e importa el repositorio `NSC`. Es un proyecto aparte: no modifiques el del dashboard.
+2. Deja **Root Directory** vacío: el portal está en la raíz del repositorio. El resto queda por defecto.
 3. Agrega las variables del punto 2 y despliega. La base de datos debe estar migrada **antes**, porque la portada se genera al compilar.
-4. En **Settings > Git**, elige como rama de producción la que contenga el portal.
+4. En **Settings > Git**, elige `main` como rama de producción.
 
 ## 5. Tareas programadas
 
